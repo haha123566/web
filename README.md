@@ -1,11 +1,12 @@
-# 个人网站
+# CHIWEI AI — Thinking Machines
 
-三个文件，没有依赖。双击 `index.html` 就能打开。
+AI 产品经理个人作品集。纯静态单页，托管在 GitHub Pages（`main`），自定义域名见 `CNAME`。
 
-| 文件 | 作用 |
-|---|---|
-| `index.html` | 页面结构和文案 |
-| `style.css` | 页面和计算器的样式 |
-| `script.js` | 计算器的运算逻辑 |
+打开 `index.html` 即可。页面使用原生 HTML / CSS / ES Module，Three.js `0.160.0` 通过 Import Map 从 unpkg 加载。
 
-计算器支持加减乘除、小数、正负号、退格和清空。除以 0 会提示错误。也可以用键盘输入数字和 `+ - * /`，回车等于计算，Esc 清空。
+可编辑入口：
+
+- 公告栏：`id="topBar"`，联系邮箱 `mailto:hello@chiweiai.com`
+- 打字提示：`const prompts = [`
+- 项目轮播：`const tabLabels = [`
+- 评价切换：`const reviews = [`
