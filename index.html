@@ -4,34 +4,37 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHIWEI AI — Thinking Machines</title>
+  <meta name="description" content="CHIWEI AI — Thinking Machines. AI 产品经理个人作品集。" />
+  <link rel="canonical" href="https://chiweiai.com/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efece6'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23141414'/%3E%3C/svg%3E" />
   <style>
     @font-face {
-      font-family: 'IBM Plex Mono';
+      font-family: "IBM Plex Mono";
       font-style: normal;
       font-weight: 300;
       font-display: swap;
-      src: url('https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3oQIwlBFgsAXHNk.woff2') format('woff2');
+      src: url("https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3oQIwlBFgg.woff2") format("woff2");
     }
     @font-face {
-      font-family: 'IBM Plex Mono';
+      font-family: "IBM Plex Mono";
       font-style: normal;
       font-weight: 400;
       font-display: swap;
-      src: url('https://fonts.gstatic.com/s/ibmplexmono/v20/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2') format('woff2');
+      src: url("https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q1w.woff2") format("woff2");
     }
     @font-face {
-      font-family: 'IBM Plex Mono';
+      font-family: "IBM Plex Mono";
       font-style: normal;
       font-weight: 500;
       font-display: swap;
-      src: url('https://fonts.gstatic.com/s/ibmplexmono/v20/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2') format('woff2');
+      src: url("https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgg.woff2") format("woff2");
     }
     @font-face {
-      font-family: 'Schibsted Grotesk';
+      font-family: "Schibsted Grotesk";
       font-style: normal;
-      font-weight: 400 500;
+      font-weight: 400 700;
       font-display: swap;
-      src: url('https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9GayojdSFO.woff2') format('woff2');
+      src: url("https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2") format("woff2");
     }
 
     :root {
@@ -40,3 +43,1319 @@
       --dim: rgba(20, 20, 20, 0.5);
       --line: rgba(20, 20, 20, 0.09);
       --col: 17%;
+      --paper: rgba(239, 236, 230, 0.88);
+      --grad: conic-gradient(from 200deg, #ffb347, #ff8a3d 18%, #ff5a5f 34%, #ff3d8b 50%, #ff5a5f 66%, #ff8a3d 82%, #ffb347);
+      --top: 30px;
+      --nav: 52px;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --sans: "Schibsted Grotesk", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .label {
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Global grid guides */
+    .guides {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .guides span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--line);
+    }
+    .guides .g1 { left: 17%; }
+    .guides .g2 { left: 50%; }
+    .guides .g3 { left: 83%; }
+
+    /* Top bar */
+    #topBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px 0 var(--col);
+      background: var(--ink);
+      color: #f4efe6;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+    #topBar.is-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #topBar .announce-short { display: none; }
+    #topBar a {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #topBar .dismiss {
+      width: 28px;
+      height: 28px;
+      color: #f4efe6;
+      font-size: 18px;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    /* Main nav */
+    #mainNav {
+      position: fixed;
+      top: 30px;
+      left: 0;
+      right: 0;
+      height: 52px;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: 17% 1fr 12% 17%;
+      align-items: center;
+      background: rgba(239, 236, 230, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      transition: top 0.5s ease;
+    }
+    #mainNav.is-stuck { top: 0; }
+    .nav-brand {
+      padding-left: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      padding-left: 18px;
+    }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .nav-links a.is-active,
+    .nav-links a:hover { color: var(--ink); }
+    .nav-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-align: right;
+      padding-right: 12px;
+    }
+    .nav-contact {
+      padding-right: 18px;
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Right rail */
+    #rightRail {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 25;
+      height: 280px;
+      width: 72px;
+      pointer-events: none;
+    }
+    .rail-dots {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .rail-dots i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.18);
+      display: block;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+    .rail-dots i.is-on {
+      background: var(--ink);
+      transform: scale(1.35);
+    }
+    .rail-label {
+      position: absolute;
+      right: 16px;
+      top: 0;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      transition: top 0.45s ease;
+      color: var(--ink);
+    }
+
+    #robot-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+
+    main { position: relative; z-index: 3; }
+
+    section {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+    }
+
+    .display-title {
+      margin: 0;
+      font-weight: 500;
+      line-height: 0.88;
+      letter-spacing: -0.045em;
+      font-size: clamp(56px, 9.2vw, 128px);
+    }
+    .display-title span { display: block; }
+    .display-title svg {
+      display: block;
+      width: min(72vw, 820px);
+      height: auto;
+      overflow: visible;
+    }
+    .intro-title,
+    .product-title {
+      background: linear-gradient(to top, rgba(239,236,230,0.94), rgba(239,236,230,0.72) 70%, transparent);
+    }
+    .display-title text {
+      font-family: var(--sans);
+      font-weight: 500;
+      font-size: 118px;
+      letter-spacing: -0.04em;
+      fill: none;
+      stroke-width: 2.4;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    /* Intro */
+    #intro { padding-top: 82px; }
+    .prompt-wrap {
+      position: absolute;
+      left: 17%;
+      top: 28%;
+      width: min(28vw, 360px);
+      padding-left: 18px;
+    }
+    .prompt-kicker {
+      color: var(--dim);
+      margin: 0 0 12px;
+    }
+    .prompt-box {
+      min-height: 92px;
+      font-size: clamp(20px, 2.1vw, 28px);
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .prompt-box .caret {
+      display: inline-block;
+      width: 1px;
+      height: 0.9em;
+      background: var(--ink);
+      margin-left: 2px;
+      transform: translateY(2px);
+      animation: blink-caret 1s steps(1) infinite;
+    }
+    .prompt-next {
+      margin-top: 14px;
+      color: var(--ink);
+      opacity: 0.28;
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 44px;
+    }
+    @keyframes blink-caret {
+      50% { opacity: 0; }
+    }
+
+    .caps {
+      position: absolute;
+      right: 17%;
+      top: 30%;
+      width: min(22vw, 240px);
+      padding-right: 18px;
+      text-align: right;
+    }
+    .caps ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .caps li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .caps li:first-child { border-top: 1px solid var(--line); }
+    .caps .num {
+      display: block;
+      color: var(--dim);
+      margin-bottom: 4px;
+    }
+
+    .intro-title {
+      position: absolute;
+      left: 17%;
+      bottom: 7vh;
+      padding-left: 18px;
+    }
+    .scroll-cue {
+      position: absolute;
+      right: 17%;
+      bottom: 7vh;
+      padding-right: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      color: var(--dim);
+    }
+    .scroll-cue .arrow {
+      width: 18px;
+      height: 28px;
+      animation: float-y 1.8s ease-in-out infinite;
+    }
+    @keyframes float-y {
+      0%, 100% { transform: translateY(-4px); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Product */
+    #product { padding-top: 82px; }
+    .carousel {
+      position: sticky;
+      top: 82px;
+      left: 0;
+      right: 0;
+      height: 64px;
+      overflow: hidden;
+      z-index: 4;
+      background: transparent;
+    }
+    body.nav-stuck .carousel { top: 52px; }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .carousel-track.is-jump { transition: none; }
+    .tab {
+      flex: 0 0 17%;
+      height: 48px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.55;
+      background: rgba(239, 236, 230, 0.78);
+      transition: opacity 0.35s ease, border-color 0.35s ease, color 0.35s ease;
+    }
+    .tab.is-active {
+      opacity: 1;
+      color: var(--ink);
+      border-color: var(--ink);
+      background: rgba(239, 236, 230, 0.94);
+    }
+    .tab.is-passed { opacity: 0.28; }
+    .product-copy {
+      position: absolute;
+      left: 17%;
+      top: 196px;
+      width: min(32vw, 380px);
+      padding-left: 18px;
+    }
+    .product-copy p {
+      margin: 0;
+      color: var(--dim);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .product-title {
+      position: absolute;
+      left: 17%;
+      bottom: 7vh;
+      padding-left: 18px;
+    }
+
+    /* Reviews */
+    #reviews { padding-top: 82px; }
+    .author-bar {
+      position: absolute;
+      top: 108px;
+      left: 17%;
+      right: 17%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 18px;
+    }
+    .author-index {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--dim);
+      min-width: 42px;
+    }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+    }
+    .author-meta strong {
+      display: block;
+      font-weight: 500;
+      font-size: 16px;
+    }
+    .author-meta span {
+      display: block;
+      margin-top: 3px;
+      color: var(--dim);
+      font-size: 13px;
+    }
+    .review-main {
+      position: absolute;
+      left: 17%;
+      top: 28%;
+      width: min(30vw, 420px);
+      padding: 14px 16px 16px 18px;
+      background: rgba(239, 236, 230, 0.9);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .review-main.is-out {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .review-main blockquote {
+      margin: 0;
+      font-size: clamp(22px, 2.4vw, 34px);
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      font-weight: 500;
+    }
+    .review-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .review-nav button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--ink);
+      font-size: 18px;
+    }
+    .ghost-quote {
+      position: absolute;
+      left: 83%;
+      top: 30%;
+      width: 12%;
+      padding-left: 16px;
+      padding-right: 28px;
+      opacity: 0.1;
+      font-size: 16px;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+
+    footer {
+      position: relative;
+      z-index: 4;
+      height: 30vh;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, rgba(239,236,230,0) 0%, var(--bg) 22%, var(--bg) 100%);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .paper-card { background: transparent; }
+
+    @media (max-width: 900px) {
+      .guides .g1,
+      .guides .g3,
+      .nav-links,
+      .nav-meta,
+      #rightRail,
+      .caps,
+      .ghost-quote { display: none; }
+
+      #mainNav {
+        grid-template-columns: 1fr auto;
+        padding: 0 16px;
+      }
+      .nav-brand { padding-left: 0; }
+      .nav-contact { padding-right: 0; }
+      #topBar { padding-left: 16px; }
+      #topBar a { font-size: 10px; letter-spacing: 0.04em; }
+      #topBar .announce-full { display: none; }
+      #topBar .announce-short { display: inline; }
+
+      .prompt-wrap,
+      .intro-title,
+      .product-copy,
+      .product-title,
+      .author-bar,
+      .review-main {
+        left: 16px;
+        right: 16px;
+        width: auto;
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .scroll-cue {
+        right: 16px;
+        padding-right: 0;
+      }
+      .prompt-wrap,
+      .product-copy,
+      .review-main,
+      .author-bar,
+      .intro-title,
+      .product-title {
+        background: linear-gradient(to bottom, rgba(239,236,230,0.2), var(--paper) 18%, var(--paper) 82%, rgba(239,236,230,0.2));
+      }
+      .prompt-wrap,
+      .review-main,
+      .product-copy { padding-top: 12px; padding-bottom: 12px; }
+      .intro-title,
+      .product-title { padding-top: 8px; padding-bottom: 8px; }
+      .tab { flex-basis: 42%; }
+      .display-title svg { width: min(88vw, 520px); }
+      .carousel { top: 64px; }
+      .product-copy { top: 176px; }
+      section { min-height: 100vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-cue .arrow,
+      .prompt-box .caret { animation: none; }
+      .carousel-track,
+      .review-main,
+      #topBar,
+      #mainNav { transition: none; }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/geometries/RoundedBoxGeometry.js": "https://unpkg.com/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "three/addons/environments/RoomEnvironment.js": "https://unpkg.com/three@0.160.0/examples/jsm/environments/RoomEnvironment.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div class="guides" aria-hidden="true">
+    <span class="g1"></span>
+    <span class="g2"></span>
+    <span class="g3"></span>
+  </div>
+
+  <div id="topBar">
+    <a href="mailto:hello@chiweiai.com"><span class="announce-full">CHIWEI AI · AI 产品经理个人作品集 · hello@chiweiai.com</span><span class="announce-short">CHIWEI AI · 作品集</span></a>
+    <button class="dismiss" type="button" aria-label="关闭公告">×</button>
+  </div>
+
+  <nav id="mainNav" aria-label="主导航">
+    <a class="nav-brand" href="#intro">CHIWEI AI</a>
+    <div class="nav-links">
+      <a href="#intro" data-nav="intro">Intro</a>
+      <a href="#product" data-nav="product">Product</a>
+      <a href="#reviews" data-nav="reviews">Reviews</a>
+    </div>
+    <div class="nav-meta">2026</div>
+    <a class="nav-contact" href="mailto:hello@chiweiai.com">Contact</a>
+  </nav>
+
+  <aside id="rightRail" aria-hidden="true">
+    <div class="rail-label" id="railLabel">INTRO</div>
+    <div class="rail-dots" id="railDots"></div>
+  </aside>
+
+  <canvas id="robot-canvas"></canvas>
+
+  <main>
+    <section id="intro">
+      <div class="prompt-wrap paper-card">
+        <p class="prompt-kicker label">Now prompting</p>
+        <div class="prompt-box" id="promptBox"><span id="promptText"></span><span class="caret" aria-hidden="true"></span></div>
+        <div class="prompt-next" id="promptNext"></div>
+      </div>
+
+      <div class="caps">
+        <ol>
+          <li><span class="num label">01</span>Agent Architecture</li>
+          <li><span class="num label">02</span>RAG &amp; Memory</li>
+          <li><span class="num label">03</span>K12 AI Grading</li>
+          <li><span class="num label">04</span>And Much More</li>
+        </ol>
+      </div>
+
+      <h1 class="display-title intro-title paper-card">
+        <svg viewBox="0 0 780 250" role="img" aria-label="Thinking Machines">
+          <defs>
+            <linearGradient id="strokeGradA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffb347" />
+              <stop offset="35%" stop-color="#ff8a3d" />
+              <stop offset="65%" stop-color="#ff5a5f" />
+              <stop offset="100%" stop-color="#ff3d8b" />
+            </linearGradient>
+          </defs>
+          <text x="0" y="108" stroke="url(#strokeGradA)">Thinking</text>
+          <text x="0" y="228" stroke="url(#strokeGradA)">Machines</text>
+        </svg>
+      </h1>
+
+      <div class="scroll-cue label">
+        <span>Scroll</span>
+        <svg class="arrow" viewBox="0 0 18 28" fill="none" aria-hidden="true">
+          <path d="M9 2v20M3 16l6 8 6-8" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </div>
+    </section>
+
+    <section id="product">
+      <div class="carousel" aria-hidden="true">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <div class="product-copy paper-card">
+        <p class="label" style="margin-bottom:10px;color:var(--ink)">Core projects</p>
+        <p id="projectBlurb">Ten shipped systems across agents, memory, grading, and evaluation — each one built as a product, not a demo.</p>
+      </div>
+      <h2 class="display-title product-title paper-card">
+        <svg viewBox="0 0 860 250" role="img" aria-label="Your Gateway To AI Products">
+          <defs>
+            <linearGradient id="strokeGradB" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ffb347" />
+              <stop offset="40%" stop-color="#ff5a5f" />
+              <stop offset="100%" stop-color="#ff3d8b" />
+            </linearGradient>
+          </defs>
+          <text x="0" y="108" stroke="url(#strokeGradB)">Your Gateway</text>
+          <text x="0" y="228" stroke="url(#strokeGradB)">To AI Products</text>
+        </svg>
+      </h2>
+    </section>
+
+    <section id="reviews">
+      <div class="author-bar paper-card">
+        <div class="author-index" id="reviewIndex">01</div>
+        <svg class="avatar" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" fill="#e4ddd2" />
+          <g fill="#cfc6b8">
+            <rect x="0" y="0" width="20" height="10" />
+            <rect x="22" y="0" width="20" height="10" />
+            <rect x="44" y="0" width="20" height="10" />
+            <rect x="10" y="12" width="20" height="10" />
+            <rect x="32" y="12" width="20" height="10" />
+            <rect x="0" y="24" width="20" height="10" />
+            <rect x="22" y="24" width="20" height="10" />
+            <rect x="44" y="24" width="20" height="10" />
+            <rect x="10" y="36" width="20" height="10" />
+            <rect x="32" y="36" width="20" height="10" />
+            <rect x="0" y="48" width="20" height="10" />
+            <rect x="22" y="48" width="20" height="10" />
+            <rect x="44" y="48" width="20" height="10" />
+          </g>
+          <circle cx="32" cy="26" r="10" fill="#141414" />
+          <path d="M16 54c3-12 29-12 32 0" fill="#141414" />
+        </svg>
+        <div class="author-meta">
+          <strong id="reviewName">CHIWEI</strong>
+          <span id="reviewRole">AI 产品经理</span>
+        </div>
+      </div>
+
+      <div class="review-main paper-card" id="reviewMain">
+        <blockquote id="reviewQuote"></blockquote>
+        <div class="review-nav">
+          <button type="button" id="reviewPrev" aria-label="上一条评价">←</button>
+          <button type="button" id="reviewNext" aria-label="下一条评价">→</button>
+        </div>
+      </div>
+
+      <div class="ghost-quote" id="ghostQuote"></div>
+    </section>
+  </main>
+
+  <footer>CHIWEI AI · 2026</footer>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const prompts = [
+      "Map the teacher workflow before the model ever sees a grade.",
+      "Give the agent a memory a student can actually audit.",
+      "Ship RAG that cites the page, not just the vibe.",
+      "Design evals that fail loudly when the tutor is confidently wrong.",
+      "Turn a grading rubric into a product people trust on Monday morning."
+    ];
+
+    const tabLabels = [
+      "Agent Studio",
+      "Memory Graph",
+      "K12 Grader",
+      "RAG Desk",
+      "Eval Bench",
+      "Prompt Lab",
+      "Tutor Copilot",
+      "Insight Board",
+      "Voice Room",
+      "Ops Console",
+      "Agent Studio"
+    ];
+
+    const projectBlurbs = [
+      "A planning surface for multi-step agents, tools, and human handoff.",
+      "Long-term memory with sources, timestamps, and a forget path.",
+      "K12 grading that follows the rubric and shows every deduction.",
+      "Retrieval that keeps citations attached to the answer.",
+      "Eval benches for tutors, graders, and classroom copilots.",
+      "Prompt systems treated as product surfaces, not one-off strings.",
+      "A copilot that stays inside the lesson instead of replacing it.",
+      "Classroom insight boards for teachers, not dashboards for their own sake.",
+      "Voice rooms for oral practice with reviewable transcripts.",
+      "Ops console for model routing, cost, and classroom incidents.",
+      "A planning surface for multi-step agents, tools, and human handoff."
+    ];
+
+    const reviews = [
+      {
+        quote: "Chiwei treats the model as one part of the product. The workflow, the rubric, and Monday morning all made it into the spec.",
+        name: "Learning Platform",
+        role: "Head of Product"
+      },
+      {
+        quote: "The grading loop is the first one our teachers did not try to work around. Every score still points back to the rubric.",
+        name: "K12 Studio",
+        role: "Curriculum Lead"
+      },
+      {
+        quote: "Memory stopped being a hidden cache. Students could see what the tutor remembered, and why it still mattered.",
+        name: "Campus Lab",
+        role: "Research Partner"
+      },
+      {
+        quote: "RAG answers finally arrived with a page number. That single constraint changed how the rest of the product was designed.",
+        name: "Knowledge Desk",
+        role: "Editor in Chief"
+      }
+    ];
+
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const isMobile = () => window.innerWidth <= 900;
+
+    /* ---------- Chrome ---------- */
+    const topBar = document.getElementById("topBar");
+    const mainNav = document.getElementById("mainNav");
+    const railDots = document.getElementById("railDots");
+    const railLabel = document.getElementById("railLabel");
+    let topBarDismissed = false;
+
+    for (let i = 0; i < 14; i++) {
+      railDots.appendChild(document.createElement("i"));
+    }
+
+    function syncChrome() {
+      const hide = topBarDismissed || window.scrollY > 40;
+      topBar.classList.toggle("is-hidden", hide);
+      mainNav.classList.toggle("is-stuck", hide);
+      document.body.classList.toggle("nav-stuck", hide);
+
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = clamp(window.scrollY / maxScroll, 0, 1);
+      const dots = railDots.children;
+      const lit = Math.round(progress * (dots.length - 1));
+      for (let i = 0; i < dots.length; i++) dots[i].classList.toggle("is-on", i <= lit);
+
+      const p = clamp(window.scrollY / window.innerHeight, 0, 2);
+      let label = "INTRO";
+      let top = "0%";
+      let nav = "intro";
+      if (p >= 1.55) {
+        label = "REVIEWS";
+        top = "62%";
+        nav = "reviews";
+      } else if (p >= 1) {
+        label = "PRODUCT";
+        top = "31%";
+        nav = "product";
+      }
+      railLabel.textContent = label;
+      railLabel.style.top = top;
+      document.querySelectorAll(".nav-links a").forEach((a) => {
+        a.classList.toggle("is-active", a.dataset.nav === nav);
+      });
+    }
+
+    topBar.querySelector(".dismiss").addEventListener("click", () => {
+      topBarDismissed = true;
+      syncChrome();
+    });
+    window.addEventListener("scroll", syncChrome, { passive: true });
+    window.addEventListener("resize", syncChrome);
+    syncChrome();
+
+    /* ---------- Prompt typing ---------- */
+    const promptText = document.getElementById("promptText");
+    const promptNext = document.getElementById("promptNext");
+    let promptIndex = 0;
+    let charIndex = 0;
+    let typing = true;
+    let typeTimer = 0;
+
+    function showNextPrompt() {
+      promptNext.textContent = prompts[(promptIndex + 1) % prompts.length];
+    }
+
+    function typeTick() {
+      const current = prompts[promptIndex];
+      if (typing) {
+        charIndex += 1;
+        promptText.textContent = current.slice(0, charIndex);
+        if (charIndex >= current.length) {
+          typing = false;
+          typeTimer = window.setTimeout(typeTick, 1800);
+          return;
+        }
+        typeTimer = window.setTimeout(typeTick, 28 + Math.random() * 36);
+      } else {
+        if (charIndex > 0) {
+          charIndex -= 1;
+          promptText.textContent = current.slice(0, charIndex);
+          typeTimer = window.setTimeout(typeTick, 16);
+          return;
+        }
+        promptIndex = (promptIndex + 1) % prompts.length;
+        typing = true;
+        showNextPrompt();
+        typeTimer = window.setTimeout(typeTick, 280);
+      }
+    }
+    showNextPrompt();
+    typeTick();
+
+    /* ---------- Carousel ---------- */
+    const carouselTrack = document.getElementById("carouselTrack");
+    const projectBlurb = document.getElementById("projectBlurb");
+    tabLabels.forEach((label) => {
+      const el = document.createElement("div");
+      el.className = "tab";
+      el.textContent = label;
+      carouselTrack.appendChild(el);
+    });
+
+    let carouselIndex = 0;
+    function slotWidth() {
+      return carouselTrack.children[0].getBoundingClientRect().width;
+    }
+    function renderCarousel(jump) {
+      const tabs = carouselTrack.children;
+      const offset = isMobile() ? 0.08 : 0.17;
+      carouselTrack.classList.toggle("is-jump", !!jump);
+      carouselTrack.style.transform = `translateX(${(offset * window.innerWidth) - carouselIndex * slotWidth()}px)`;
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.toggle("is-active", i === carouselIndex);
+        tabs[i].classList.toggle("is-passed", i < carouselIndex);
+      }
+      projectBlurb.textContent = projectBlurbs[carouselIndex] || projectBlurbs[0];
+    }
+    function advanceCarousel() {
+      carouselIndex += 1;
+      renderCarousel(false);
+      if (carouselIndex === tabLabels.length - 1) {
+        window.setTimeout(() => {
+          carouselIndex = 0;
+          renderCarousel(true);
+        }, 720);
+      }
+    }
+    renderCarousel(true);
+    window.setInterval(advanceCarousel, 2400);
+    window.addEventListener("resize", () => renderCarousel(true));
+
+    /* ---------- Reviews ---------- */
+    const reviewMain = document.getElementById("reviewMain");
+    const reviewQuote = document.getElementById("reviewQuote");
+    const reviewName = document.getElementById("reviewName");
+    const reviewRole = document.getElementById("reviewRole");
+    const reviewIndex = document.getElementById("reviewIndex");
+    const ghostQuote = document.getElementById("ghostQuote");
+    let reviewI = 0;
+    let reviewBusy = false;
+
+    function paintReview() {
+      const item = reviews[reviewI];
+      const next = reviews[(reviewI + 1) % reviews.length];
+      reviewQuote.textContent = item.quote;
+      reviewName.textContent = item.name;
+      reviewRole.textContent = item.role;
+      reviewIndex.textContent = String(reviewI + 1).padStart(2, "0");
+      ghostQuote.textContent = next.quote;
+    }
+    function switchReview(dir) {
+      if (reviewBusy) return;
+      reviewBusy = true;
+      reviewMain.classList.add("is-out");
+      window.setTimeout(() => {
+        reviewI = (reviewI + dir + reviews.length) % reviews.length;
+        paintReview();
+        reviewMain.classList.remove("is-out");
+        window.setTimeout(() => { reviewBusy = false; }, 450);
+      }, 450);
+    }
+    document.getElementById("reviewPrev").addEventListener("click", () => switchReview(-1));
+    document.getElementById("reviewNext").addEventListener("click", () => switchReview(1));
+    paintReview();
+
+    /* ---------- Face canvas ---------- */
+    const faceCanvas = document.createElement("canvas");
+    faceCanvas.width = 512;
+    faceCanvas.height = 512;
+    const faceCtx = faceCanvas.getContext("2d");
+    const faceTex = new THREE.CanvasTexture(faceCanvas);
+    faceTex.colorSpace = THREE.SRGBColorSpace;
+    faceTex.anisotropy = 8;
+
+    let blink = 0;
+    let blinkDir = 0;
+    let quoteMix = 0;
+    let nextBlinkAt = performance.now() + 2500 + Math.random() * 3000;
+
+    function drawFace(now) {
+      if (blinkDir === 0 && now >= nextBlinkAt && quoteMix < 0.2) {
+        blinkDir = 1;
+      }
+      if (blinkDir === 1) {
+        blink = Math.min(1, blink + 0.18);
+        if (blink >= 1) blinkDir = -1;
+      } else if (blinkDir === -1) {
+        blink = Math.max(0, blink - 0.14);
+        if (blink <= 0) {
+          blinkDir = 0;
+          nextBlinkAt = now + 2500 + Math.random() * 3000;
+        }
+      }
+
+      const ctx = faceCtx;
+      ctx.clearRect(0, 0, 512, 512);
+      ctx.fillStyle = "#070707";
+      ctx.fillRect(0, 0, 512, 512);
+
+      const eyeOpen = 1 - blink * 0.92;
+      const eyeAlpha = 1 - quoteMix;
+      if (eyeAlpha > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = eyeAlpha;
+        ctx.shadowColor = "rgba(255,255,255,0.95)";
+        ctx.shadowBlur = 28;
+        ctx.fillStyle = "#ffffff";
+        const drawEye = (x) => {
+          ctx.beginPath();
+          ctx.ellipse(x, 246, 38, 62 * eyeOpen, 0, 0, Math.PI * 2);
+          ctx.fill();
+        };
+        drawEye(186);
+        drawEye(326);
+        ctx.restore();
+      }
+
+      if (quoteMix > 0.02) {
+        ctx.save();
+        ctx.globalAlpha = quoteMix;
+        ctx.shadowColor = "rgba(255,255,255,0.95)";
+        ctx.shadowBlur = 28;
+        ctx.fillStyle = "#ffffff";
+        const drawComma = (x) => {
+          ctx.beginPath();
+          ctx.moveTo(x, 132);
+          ctx.bezierCurveTo(x + 78, 132, x + 92, 196, x + 42, 246);
+          ctx.bezierCurveTo(x + 28, 312, x - 10, 352, x - 28, 386);
+          ctx.bezierCurveTo(x + 36, 360, x + 92, 304, x + 96, 228);
+          ctx.bezierCurveTo(x + 100, 168, x + 58, 132, x, 132);
+          ctx.fill();
+        };
+        drawComma(128);
+        drawComma(292);
+        ctx.restore();
+      }
+
+      faceTex.needsUpdate = true;
+    }
+
+    /* ---------- Visor gradient texture ---------- */
+    function makeVisorTexture() {
+      const c = document.createElement("canvas");
+      c.width = 512;
+      c.height = 64;
+      const g = c.getContext("2d");
+      let fill = "#ff8a3d";
+      if (typeof g.createConicGradient === "function") {
+        const grd = g.createConicGradient((200 * Math.PI) / 180, 256, 32);
+        grd.addColorStop(0, "#ffb347");
+        grd.addColorStop(0.18, "#ff8a3d");
+        grd.addColorStop(0.34, "#ff5a5f");
+        grd.addColorStop(0.5, "#ff3d8b");
+        grd.addColorStop(0.66, "#ff5a5f");
+        grd.addColorStop(0.82, "#ff8a3d");
+        grd.addColorStop(1, "#ffb347");
+        fill = grd;
+      }
+      g.fillStyle = fill;
+      g.fillRect(0, 0, 512, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    /* ---------- Three.js robot ---------- */
+    const canvas = document.getElementById("robot-canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(22, window.innerWidth / window.innerHeight, 0.1, 80);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+    const hemi = new THREE.HemisphereLight(0xfff6ea, 0xcfc6b8, 0.85);
+    scene.add(hemi);
+    const key = new THREE.DirectionalLight(0xffffff, 1.35);
+    key.position.set(4.2, 7.5, 6.2);
+    key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.camera.near = 1;
+    key.shadow.camera.far = 24;
+    key.shadow.camera.left = -6;
+    key.shadow.camera.right = 6;
+    key.shadow.camera.top = 6;
+    key.shadow.camera.bottom = -6;
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffd7c2, 0.35);
+    fill.position.set(-5, 2.4, 3);
+    scene.add(fill);
+
+    const ceramic = new THREE.MeshPhysicalMaterial({
+      color: 0xf3efe8,
+      roughness: 0.28,
+      metalness: 0.04,
+      clearcoat: 0.72,
+      clearcoatRoughness: 0.22
+    });
+    const ceramicDark = new THREE.MeshPhysicalMaterial({
+      color: 0xe4ddd2,
+      roughness: 0.34,
+      metalness: 0.05,
+      clearcoat: 0.4
+    });
+    const screenMat = new THREE.MeshPhysicalMaterial({
+      color: 0x050505,
+      roughness: 0.08,
+      metalness: 0.35,
+      clearcoat: 1,
+      clearcoatRoughness: 0.06
+    });
+    const baseMat = new THREE.MeshStandardMaterial({
+      color: 0x3a3a3a,
+      roughness: 0.62,
+      metalness: 0.18
+    });
+    const cableMat = new THREE.MeshStandardMaterial({
+      color: 0x2a2a2a,
+      roughness: 0.45,
+      metalness: 0.2
+    });
+
+    const robot = new THREE.Group();
+    robot.scale.setScalar(0.88);
+    robot.position.set(0.18, -0.06, 0);
+    scene.add(robot);
+
+    const base = new THREE.Mesh(new RoundedBoxGeometry(1.72, 0.2, 1.18, 4, 0.06), baseMat);
+    base.position.y = 0.1;
+    base.castShadow = true;
+    base.receiveShadow = true;
+    robot.add(base);
+
+    const body = new THREE.Group();
+    robot.add(body);
+
+    function limb(w, h, d, x, y, z, mat = ceramicDark) {
+      const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, Math.min(w, h, d) * 0.28), mat);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    body.add(limb(0.28, 0.62, 0.3, -0.34, 0.48, 0.02));
+    body.add(limb(0.28, 0.62, 0.3, 0.34, 0.48, 0.02));
+    body.add(limb(0.34, 0.16, 0.46, -0.34, 0.2, 0.08, baseMat));
+    body.add(limb(0.34, 0.16, 0.46, 0.34, 0.2, 0.08, baseMat));
+
+    const torso = new THREE.Mesh(new RoundedBoxGeometry(1.28, 1.12, 0.82, 5, 0.16), ceramic);
+    torso.position.y = 1.08;
+    torso.castShadow = true;
+    torso.receiveShadow = true;
+    body.add(torso);
+
+    const chestPlate = new THREE.Mesh(new RoundedBoxGeometry(0.72, 0.42, 0.08, 3, 0.04), ceramicDark);
+    chestPlate.position.set(0, 1.12, 0.42);
+    body.add(chestPlate);
+
+    const ledColors = [0xff8a3d, 0xff5a5f, 0xff3d8b];
+    const leds = [];
+    ledColors.forEach((color, i) => {
+      const led = new THREE.Mesh(
+        new THREE.SphereGeometry(0.045, 18, 18),
+        new THREE.MeshStandardMaterial({
+          color,
+          emissive: color,
+          emissiveIntensity: 1.8,
+          roughness: 0.25
+        })
+      );
+      led.position.set(-0.16 + i * 0.16, 1.12, 0.48);
+      body.add(led);
+      leds.push(led);
+    });
+
+    const leftArm = limb(0.22, 0.78, 0.22, -0.82, 1.05, 0.02);
+    const rightArm = limb(0.22, 0.78, 0.22, 0.82, 1.05, 0.02);
+    body.add(leftArm, rightArm);
+    body.add(limb(0.2, 0.2, 0.2, -0.82, 0.6, 0.02, ceramic));
+    body.add(limb(0.2, 0.2, 0.2, 0.82, 0.6, 0.02, ceramic));
+
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.16, 20), ceramicDark);
+    neck.position.y = 1.7;
+    neck.castShadow = true;
+    body.add(neck);
+
+    const head = new THREE.Group();
+    head.position.y = 2.12;
+    body.add(head);
+
+    const skull = new THREE.Mesh(new RoundedBoxGeometry(1.12, 0.92, 0.92, 5, 0.18), ceramic);
+    skull.castShadow = true;
+    skull.receiveShadow = true;
+    head.add(skull);
+
+    const screen = new THREE.Mesh(new RoundedBoxGeometry(0.78, 0.58, 0.08, 4, 0.08), screenMat);
+    screen.position.set(0, 0.02, 0.46);
+    head.add(screen);
+
+    const face = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.7, 0.5),
+      new THREE.MeshBasicMaterial({ map: faceTex, transparent: true })
+    );
+    face.position.set(0, 0.02, 0.51);
+    head.add(face);
+
+    const visor = new THREE.Mesh(
+      new THREE.TorusGeometry(0.4, 0.035, 12, 48),
+      new THREE.MeshStandardMaterial({
+        map: makeVisorTexture(),
+        emissive: 0xffffff,
+        emissiveMap: makeVisorTexture(),
+        emissiveIntensity: 0.55,
+        roughness: 0.3,
+        metalness: 0.15
+      })
+    );
+    visor.position.set(0, 0.02, 0.47);
+    head.add(visor);
+
+    const earL = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.28, 0.22, 3, 0.05), ceramicDark);
+    earL.position.set(-0.62, 0.04, 0);
+    earL.castShadow = true;
+    head.add(earL);
+    const earR = earL.clone();
+    earR.position.x = 0.62;
+    head.add(earR);
+
+    const cableCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.62, 0.02, -0.05),
+      new THREE.Vector3(0.78, -0.08, -0.12),
+      new THREE.Vector3(0.74, -0.38, -0.18),
+      new THREE.Vector3(0.58, -0.62, -0.08)
+    ]);
+    const cable = new THREE.Mesh(new THREE.TubeGeometry(cableCurve, 24, 0.028, 8, false), cableMat);
+    cable.castShadow = true;
+    head.add(cable);
+
+    const traceMat = new THREE.LineBasicMaterial({ color: 0x8a8175 });
+    for (let i = 0; i < 26; i++) {
+      const col = i % 6;
+      const row = Math.floor(i / 6);
+      const x0 = -0.38 + col * 0.15;
+      const y0 = 0.28 - row * 0.16;
+      const pts = [
+        new THREE.Vector3(x0, y0, -0.47),
+        new THREE.Vector3(x0 + (i % 2 === 0 ? 0.08 : -0.05), y0 - 0.05, -0.47),
+        new THREE.Vector3(x0 + 0.02, y0 - 0.11, -0.47)
+      ];
+      const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), traceMat);
+      head.add(line);
+    }
+
+    const ground = new THREE.Mesh(
+      new THREE.CircleGeometry(3.4, 48),
+      new THREE.ShadowMaterial({ opacity: 0.16 })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = 0.001;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    /* ---------- Camera state machine ---------- */
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    window.addEventListener("pointermove", (e) => {
+      pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    });
+
+    let pSmooth = 0;
+    const camPos = new THREE.Vector3();
+    const look = new THREE.Vector3();
+
+    function cameraTargets(p) {
+      const mobileZ = isMobile() ? 1.25 : 1;
+      const intro = { z: 11.6 * mobileZ, y: 1.10, lookY: 0.55, headYaw: -0.52, headPitch: 0.16, bodyYaw: -0.16 };
+      const close = { z: 6.9 * mobileZ, y: 1.95, lookY: 1.72, headYaw: -0.06, headPitch: 0.02, bodyYaw: -0.03 };
+      if (p <= 1) return intro;
+      if (p >= 1.55) return close;
+      const t = (p - 1) / 0.55;
+      const s = t * t * (3 - 2 * t);
+      return {
+        z: lerp(intro.z, close.z, s),
+        y: lerp(intro.y, close.y, s),
+        lookY: lerp(intro.lookY, close.lookY, s),
+        headYaw: lerp(intro.headYaw, close.headYaw, s),
+        headPitch: lerp(intro.headPitch, close.headPitch, s),
+        bodyYaw: lerp(intro.bodyYaw, close.bodyYaw, s)
+      };
+    }
+
+    function onResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener("resize", onResize);
+
+    const clock = new THREE.Clock();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      const p = clamp(window.scrollY / window.innerHeight, 0, 2);
+      pSmooth += (p - pSmooth) * 0.08;
+
+      pointer.x += (pointer.tx - pointer.x) * 0.06;
+      pointer.y += (pointer.ty - pointer.y) * 0.06;
+
+      const target = cameraTargets(pSmooth);
+      const px = pointer.x * 0.28;
+      const py = pointer.y * 0.12;
+      camPos.set(px, target.y - py, target.z);
+      camera.position.lerp(camPos, 0.12);
+      look.set(pointer.x * 0.08, target.lookY, 0);
+      camera.lookAt(look);
+
+      body.rotation.y += ((target.bodyYaw + pointer.x * 0.12) - body.rotation.y) * 0.08;
+      head.rotation.y += ((target.headYaw + pointer.x * 0.22) - head.rotation.y) * 0.1;
+      head.rotation.x += ((target.headPitch + pointer.y * 0.1) - head.rotation.x) * 0.1;
+      robot.position.y = Math.sin(t * 1.3) * 0.025;
+
+      leds.forEach((led, i) => {
+        led.material.emissiveIntensity = 1.4 + Math.sin(t * 2.2 + i) * 0.45;
+      });
+
+      const quoteTarget = pSmooth > 1.55 ? 1 : 0;
+      quoteMix += (quoteTarget - quoteMix) * 0.08;
+      drawFace(now || performance.now());
+
+      renderer.render(scene, camera);
+    }
+
+    camera.position.set(0, 1.10, isMobile() ? 11.6 * 1.25 : 11.6);
+    tick();
+  </script>
+</body>
+</html>
